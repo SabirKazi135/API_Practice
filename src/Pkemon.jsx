@@ -8,15 +8,15 @@ function Pokemon() {
   useEffect(() => {
     const fetchPokemon = async () => {
       try {
-        const reponse = await fetch(
+        const response = await fetch(
           'https://pokeapi.co/api/v2/pokemon/pikachu',
         );
 
-        if (!reponse.ok) {
+        if (!response.ok) {
           throw new Error('Network response was not ok');
         }
 
-        const data = await reponse.json();
+        const data = await response.json();
         setPokemon(data);
       } catch (err) {
         setError(err);
@@ -28,17 +28,17 @@ function Pokemon() {
     fetchPokemon();
   }, []);
 
-  if (loading) {
-    return <p>Loading...</p>;
-  }
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error.message}</p>;
 
-  if (error) {
-    return <p>Error: {error.message}</p>;
-  }
   return (
-    <div>
-      <h1>{pokemon.name}</h1>
-      <img src={pokemon.sprites.front_default} alt={pokemon.name} />
+    <div className="text-center text-white">
+      <h1 className="mb-2 text-2xl font-bold">{pokemon.name}</h1>
+      <img
+        src={pokemon.sprites.front_default}
+        alt={pokemon.name}
+        className="mx-auto"
+      />
       <p>Height: {pokemon.height}</p>
       <p>Weight: {pokemon.weight}</p>
     </div>
