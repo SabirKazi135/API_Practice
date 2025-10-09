@@ -1,20 +1,16 @@
-async function fetchPokemon(name) {
-  try {
-    const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`);
+async function restApi() {
+  const res = await fetch('https://jsonplaceholder.typicode.com/posts', {
+    method: 'POST',
 
-    if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`);
-    }
-
-    const data = await response.json();
-    console.log(`Name: `, data.name);
-    console.log(`Name: `, data.weight);
-    console.log(`Name: `, data.height);
-  } catch (error) {
-    console.log(`Fetch failed: `, error);
-  }
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      title: 'Hello API',
+      body: 'Learning Rest API basics',
+      userId: 1,
+    }),
+  });
+  const data = await res.json();
+  console.log('Created: ', data);
 }
 
-fetchPokemon('pikachu');
-fetchPokemon('charizard');
-fetchPokemon('wrongname');
+restApi();
