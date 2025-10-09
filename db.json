@@ -1,0 +1,74 @@
+{
+  "students": [
+    {
+      "id": "1",
+      "name": "Sabir Kazi",
+      "height": 187,
+      "weight": 65,
+      "marks": 88
+    },
+    {
+      "id": "2",
+      "name": "Raees Khan",
+      "height": 175,
+      "weight": 70,
+      "marks": 92
+    },
+    {
+      "id": "3",
+      "name": "Ayesha Patel",
+      "height": 160,
+      "weight": 55,
+      "marks": 85
+    },
+    {
+      "id": "4",
+      "name": "Imran Ali",
+      "height": 180,
+      "weight": 75,
+      "marks": 78
+    },
+    {
+      "id": "5",
+      "name": "Fatima Sheikh",
+      "height": 165,
+      "weight": 60,
+      "marks": 90
+    },
+    {
+      "id": "6",
+      "name": "Rohan Mehta",
+      "height": 172,
+      "weight": 68,
+      "marks": 82
+    },
+    {
+      "id": "7",
+      "name": "Zara Khan",
+      "height": 158,
+      "weight": 52,
+      "marks": 95
+    },
+    {
+      "id": "8",
+      "name": "Kunal Sharma",
+      "height": 178,
+      "weight": 72,
+      "marks": 80
+    },
+    {
+      "id": "9",
+      "name": "Nisha Verma",
+      "height": 162,
+      "weight": 57,
+      "marks": 87
+    },
+    {
+      "id": "10",
+      "name": "Arjun Singh",
+      "height": 176,
+      "weight": 74,
+      "marks": 91
+    }
+  ]
+}
