@@ -69,6 +69,20 @@
       "height": 176,
       "weight": 74,
       "marks": 91
+    },
+    {
+      "id": "2dfa",
+      "name": "New Student",
+      "height": 170,
+      "weight": 65,
+      "marks": 88
+    },
+    {
+      "id": 12,
+      "name": "New Student",
+      "height": 170,
+      "weight": 65,
+      "marks": 88
     }
   ]
 }
