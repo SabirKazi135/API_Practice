@@ -73,7 +73,6 @@ function App() {
   const [radarData, setRadarData] = useState(initialRadarData);
 
   const randomizeAllData = () => {
-    // Line / Bar / Area / Composed
     setData(
       data.map((item) => ({
         ...item,
@@ -82,24 +81,18 @@ function App() {
         customers: Math.floor(Math.random() * 400),
       })),
     );
-
-    // Pie
     setPieData(
       pieData.map((item) => ({
         ...item,
         value: Math.floor(Math.random() * 500),
       })),
     );
-
-    // Scatter
     setScatterData(
-      scatterData.map((item) => ({
+      scatterData.map(() => ({
         x: Math.floor(Math.random() * 500),
         y: Math.floor(Math.random() * 500),
       })),
     );
-
-    // Radar
     setRadarData(
       radarData.map((item) => ({
         ...item,
@@ -112,7 +105,7 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-900 p-6 text-white">
       <h1 className="mb-6 text-center text-4xl font-bold">
-        Recharts Dashboard
+        Multiple Dashboards
       </h1>
 
       <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 transform">
@@ -124,10 +117,10 @@ function App() {
         </button>
       </div>
 
-      {/* Line Chart */}
-      <div className="mb-12 rounded-lg bg-gray-800 p-4 shadow-lg">
-        <h2 className="mb-2 text-xl font-bold">Line Chart - Sales & Revenue</h2>
-        <ResponsiveContainer width="100%" height={300}>
+      {/* GRID: 4 on wide screen, 2 on medium, 1 on small */}
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {/* 1 */}
+        <ChartCard title="Line Chart - Sales & Revenue">
           <LineChart data={data}>
             <CartesianGrid stroke="#555" strokeDasharray="5 5" />
             <XAxis dataKey="month" stroke="#ccc" />
@@ -153,15 +146,10 @@ function App() {
               strokeWidth={3}
             />
           </LineChart>
-        </ResponsiveContainer>
-      </div>
+        </ChartCard>
 
-      {/* Bar Chart */}
-      <div className="mb-12 rounded-lg bg-gray-800 p-4 shadow-lg">
-        <h2 className="mb-2 text-xl font-bold">
-          Bar Chart - Customers per Month
-        </h2>
-        <ResponsiveContainer width="100%" height={300}>
+        {/* 2 */}
+        <ChartCard title="Bar Chart - Customers per Month">
           <BarChart data={data}>
             <CartesianGrid stroke="#555" strokeDasharray="5 5" />
             <XAxis dataKey="month" stroke="#ccc" />
@@ -176,13 +164,10 @@ function App() {
             <Legend wrapperStyle={{ color: '#fff' }} />
             <Bar dataKey="customers" fill="#f97316" />
           </BarChart>
-        </ResponsiveContainer>
-      </div>
+        </ChartCard>
 
-      {/* Pie Chart */}
-      <div className="mb-12 rounded-lg bg-gray-800 p-4 shadow-lg">
-        <h2 className="mb-2 text-xl font-bold">Pie Chart - Product Category</h2>
-        <ResponsiveContainer width="50%" height={300}>
+        {/* 3 */}
+        <ChartCard title="Pie Chart - Product Category">
           <PieChart>
             <Pie
               data={pieData}
@@ -190,7 +175,7 @@ function App() {
               nameKey="name"
               cx="50%"
               cy="50%"
-              outerRadius={100}
+              outerRadius={90}
             >
               {pieData.map((entry, index) => (
                 <Cell
@@ -208,15 +193,10 @@ function App() {
             />
             <Legend wrapperStyle={{ color: '#fff' }} />
           </PieChart>
-        </ResponsiveContainer>
-      </div>
+        </ChartCard>
 
-      {/* Area Chart */}
-      <div className="mb-12 rounded-lg bg-gray-800 p-4 shadow-lg">
-        <h2 className="mb-2 text-xl font-bold">
-          Area Chart - Cumulative Sales
-        </h2>
-        <ResponsiveContainer width="100%" height={300}>
+        {/* 4 */}
+        <ChartCard title="Area Chart - Cumulative Sales">
           <AreaChart data={data}>
             <CartesianGrid stroke="#555" strokeDasharray="5 5" />
             <XAxis dataKey="month" stroke="#ccc" />
@@ -235,17 +215,14 @@ function App() {
               fill="#22c55e"
             />
           </AreaChart>
-        </ResponsiveContainer>
-      </div>
+        </ChartCard>
 
-      {/* Scatter Chart */}
-      <div className="mb-12 rounded-lg bg-gray-800 p-4 shadow-lg">
-        <h2 className="mb-2 text-xl font-bold">Scatter Chart - X vs Y</h2>
-        <ResponsiveContainer width="100%" height={300}>
+        {/* 5 */}
+        <ChartCard title="Scatter Chart - X vs Y">
           <ScatterChart>
             <CartesianGrid stroke="#555" strokeDasharray="5 5" />
-            <XAxis type="number" dataKey="x" name="X Value" stroke="#ccc" />
-            <YAxis type="number" dataKey="y" name="Y Value" stroke="#ccc" />
+            <XAxis type="number" dataKey="x" stroke="#ccc" />
+            <YAxis type="number" dataKey="y" stroke="#ccc" />
             <Tooltip
               cursor={{ strokeDasharray: '3 3' }}
               contentStyle={{
@@ -256,26 +233,23 @@ function App() {
             />
             <Scatter name="Points" data={scatterData} fill="#facc15" />
           </ScatterChart>
-        </ResponsiveContainer>
-      </div>
+        </ChartCard>
 
-      {/* Radar Chart */}
-      <div className="mb-12 rounded-lg bg-gray-800 p-4 shadow-lg">
-        <h2 className="mb-2 text-xl font-bold">Radar Chart - Student Scores</h2>
-        <ResponsiveContainer width="100%" height={400}>
+        {/* 6 */}
+        <ChartCard title="Radar Chart - Student Scores">
           <RadarChart data={radarData}>
             <PolarGrid />
             <PolarAngleAxis dataKey="subject" stroke="#ccc" />
             <PolarRadiusAxis stroke="#ccc" />
             <Radar
-              name="Student A"
+              name="A"
               dataKey="A"
               stroke="#22c55e"
               fill="#22c55e"
               fillOpacity={0.6}
             />
             <Radar
-              name="Student B"
+              name="B"
               dataKey="B"
               stroke="#3b82f6"
               fill="#3b82f6"
@@ -290,15 +264,13 @@ function App() {
             />
             <Legend wrapperStyle={{ color: '#fff' }} />
           </RadarChart>
-        </ResponsiveContainer>
-      </div>
+        </ChartCard>
 
-      {/* Composed Chart */}
-      <div className="mb-12 rounded-lg bg-gray-800 p-4 shadow-lg">
-        <h2 className="mb-2 text-xl font-bold">
-          Composed Chart - Sales, Revenue & Customers
-        </h2>
-        <ResponsiveContainer width="100%" height={400}>
+        {/* 7 */}
+        <ChartCard
+          title="Composed Chart - Sales, Revenue & Customers"
+          className="xl:col-span-2 xl:col-start-3"
+        >
           <ComposedChart data={data}>
             <CartesianGrid stroke="#555" strokeDasharray="5 5" />
             <XAxis dataKey="month" stroke="#ccc" />
@@ -320,8 +292,20 @@ function App() {
               stroke="#22c55e"
             />
           </ComposedChart>
-        </ResponsiveContainer>
+        </ChartCard>
       </div>
+    </div>
+  );
+}
+
+/* Reusable Chart Card */
+function ChartCard({ title, children, className = '' }) {
+  return (
+    <div className={`rounded-lg bg-gray-800 p-4 shadow-lg ${className}`}>
+      <h2 className="mb-2 text-lg font-semibold">{title}</h2>
+      <ResponsiveContainer width="100%" height={300}>
+        {children}
+      </ResponsiveContainer>
     </div>
   );
 }
