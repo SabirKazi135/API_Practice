@@ -1,26 +1,33 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+// App.jsx
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 
 export default function App() {
+  const [showBox, setShowBox] = useState(false);
+
   return (
-    <div style={{ padding: 40 }}>
-      <motion.div
-        initial={{ x: -100, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        style={{
-          width: 300,
-          height: 120,
-          background: '#4f46e5',
-          color: 'white',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          borderRadius: 8,
-        }}
+    <div className="flex h-screen flex-col items-center justify-center bg-gray-900 text-white">
+      <button
+        onClick={() => setShowBox(!showBox)}
+        className="mb-6 rounded-lg bg-blue-500 px-4 py-2 hover:bg-blue-600"
       >
-        Hello — animated with Framer Motion
-      </motion.div>
+        {showBox ? 'Hide Box' : 'Show Box'}
+      </button>
+
+      <AnimatePresence>
+        {showBox && (
+          <motion.div
+            key="box"
+            initial={{ opacity: 0, scale: 0.8 }} // when it appears
+            animate={{ opacity: 1, scale: 1 }} // visible state
+            exit={{ opacity: 0, scale: 0.8 }} // when it disappears
+            transition={{ duration: 0.4 }}
+            className="flex h-40 w-40 items-center justify-center rounded-xl bg-pink-500 shadow-lg"
+          >
+            ✨ Hello ✨
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
